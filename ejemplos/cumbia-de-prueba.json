@@ -1,0 +1,36 @@
+{
+  "app": "estudio-de-roma",
+  "version": 1,
+  "favs": [
+    {
+      "id": "ejemplo-cumbia-1",
+      "name": "cumbia de prueba",
+      "emoji": "🌈",
+      "melody": [
+        [3, 5], [], [], [4], [], [], [3], [],
+        [2], [], [], [1], [], [], [2], [],
+        [2, 4], [], [], [3], [], [], [2], [],
+        [3], [], [], [1], [], [], [0], []
+      ],
+      "inst": "cumbia",
+      "vibe": "cumbia",
+      "layers": { "ritmo": true, "guitarra": true, "bajo": true, "palmas": false, "maracas": true },
+      "date": "2026-11-15T12:00:00.000Z"
+    },
+    {
+      "id": "ejemplo-cumbia-2",
+      "name": "cumbia saltadita",
+      "emoji": "🎈",
+      "melody": [
+        [5], [], [5], [4], [], [3], [], [4],
+        [5], [], [], [4], [], [3], [2], [],
+        [4], [], [4], [3], [], [2], [], [3],
+        [2], [], [], [1], [], [0], [], []
+      ],
+      "inst": "cumbia",
+      "vibe": "cumbia",
+      "layers": { "ritmo": true, "guitarra": true, "bajo": true, "palmas": false, "maracas": true },
+      "date": "2026-11-15T12:00:00.000Z"
+    }
+  ]
+}
