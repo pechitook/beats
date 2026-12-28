@@ -6,3 +6,4 @@ node_modules
 dist
 .claude/
 .git-viejo/
+_site

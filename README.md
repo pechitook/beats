@@ -1,5 +1,8 @@
 # 🎤 estudio de Roma
 
+> En este repo hay dos estudios independientes: el de Roma, en la raíz, y el de Chiara, en [`chiara/`](chiara/README.md).
+> Publicados: [Roma](https://pechitook.github.io/beats/roma/) · [Chiara](https://pechitook.github.io/beats/chiara/)
+
 Un estudio de música para jugar en familia: armar melodías con onda reggaetón, pop o cumbia, prenderles capas de ritmo y cantar arriba con efectos de voz. Todos los sonidos se sintetizan en el navegador con la Web Audio API, sin samples.
 
 La interfaz arranca simple, con las capas y la melodía, y se le van sumando cosas a medida que hacen falta desde el menú **⌘K / Ctrl+K** (o el botón **✨ más**).
@@ -103,3 +106,9 @@ Algunas reglas que conviene mantener:
 ## Datos guardados
 
 Todo queda en el `localStorage` del navegador, con el prefijo `estudio:`: melodía (`mel`), favoritas (`favs`), vibe, capas, variantes, sonido, volumen, efectos, dispositivos, letra y funciones prendidas. Para no perder favoritas al cambiar de navegador o de compu, bajarlas con **⬇️ bajar archivo** y volver a subirlas.
+
+## Publicación
+
+Cada push a `main` compila los dos estudios y los publica en GitHub Pages (`.github/workflows/pages.yml`): Roma en `/beats/roma/`, Chiara en `/beats/chiara/` y una portada en `/beats/` (`pages/index.html`).
+
+Los dos quedan bajo el mismo dominio y comparten `localStorage`, así que cada uno usa su prefijo: `estudio:` el de Roma y `chiara:` el de Chiara. No hay que cambiarlos ni repetirlos.
