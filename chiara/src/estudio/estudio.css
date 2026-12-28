@@ -141,3 +141,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:16px;border:0;border-radius
   .teclas{gap:5px;padding:10px 12px 14px}.tecla.nota{flex-direction:column;justify-content:center;padding:0 4px;gap:1px;font-size:16px}.tecla.nota small{font-size:11px;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Con el dedo, mantener apretado es tocar una nota: que iOS no seleccione texto ni abra la lupa. Los campos sí se editan. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
