@@ -1,6 +1,7 @@
 // Motor de sonido del estudio. Sin Vue: lee la canción con la función que le pasa el store.
 // Cada pista tiene su canal: filtro (brillo) → volumen → mezcla, con envíos a eco y espacio (reverb).
 import { PISTAS, PISTA, PASOS, midi, acorde } from './musica.js';
+import { sesionDeAudio, mantenerDespierto } from './ios.js';
 
 let ctx, mezcla, duck, eco, ecoTiempos, reverb, ruido, metal, medidor, timer = null;
 const canales = {};
@@ -20,8 +21,9 @@ function satura(k) { const w = ctx.createWaveShaper(), c = new Float32Array(1025
 const gan = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
 
 export function iniciar() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-  ctx = new AudioContext();
+  if (ctx) { if (ctx.state !== 'running') ctx.resume(); return; }
+  sesionDeAudio();
+  ctx = new AudioContext(); ctx.resume(); mantenerDespierto(() => ctx);
   mezcla = gan(0.8);
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = 0.01;
   const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; lim.knee.value = 0;

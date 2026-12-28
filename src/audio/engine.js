@@ -1,5 +1,7 @@
 // Motor de audio base: AudioContext, buses y ganancia maestra. Sin Vue: nada de esto va a Pinia.
 
+import { sesionDeAudio, mantenerDespierto } from './ios.js';
+
 export let ctx, master, musicBus, melodyBus, reverbSend, recDest, noiseBuf;
 export const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 export const canSink = typeof AudioContext !== 'undefined' && 'setSinkId' in AudioContext.prototype;
@@ -21,9 +23,11 @@ export function setMasterGain(v) {
   if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.02);
 }
 export function initAudio() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  if (ctx) { if (ctx.state !== 'running') ctx.resume(); return; }
+  sesionDeAudio();
   const cfg = getConfig();
   ctx = new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume(); mantenerDespierto(getCtx);
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
   master = ctx.createGain(); master.gain.value = cfg.masterVol;
   master.connect(comp); comp.connect(ctx.destination);

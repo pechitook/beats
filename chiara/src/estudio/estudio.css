@@ -69,7 +69,10 @@ kbd{font:600 11px var(--f);border:1px solid var(--linea);border-bottom-width:2px
 .parte.suena .tecla,.parte.espera .tecla{--k:var(--texto);color:var(--fondo)}
 .parte.espera .tecla{animation:late .5s steps(2) infinite}
 .quitar{width:0;margin-left:-8px;color:var(--suave);font-size:17px;opacity:0}
-.parte:hover .quitar,.quitar:focus-visible{opacity:1;width:16px;margin-left:0}
+.quitar:focus-visible{opacity:1;width:16px;margin-left:0}
+/* Con el dedo no hay hover: si apareciera ahí, iOS se comería el primer toque. Se ve en la parte elegida. */
+@media(hover:hover){.parte:hover .quitar{opacity:1;width:16px;margin-left:0}}
+@media(hover:none){.parte.elegida .quitar{opacity:1;width:24px;margin-left:0}}
 .mas{border-radius:7px;background:var(--mesa);font-size:20px;color:var(--suave)}
 .mas:hover{background:var(--alto);color:var(--texto)}
 .pista{grid-column:1;display:flex;align-items:center;gap:11px;padding:0 10px 0 6px;border-radius:8px;position:sticky;left:0;z-index:3;background:var(--fondo)}

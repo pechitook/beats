@@ -1,5 +1,6 @@
 // Voz del micrófono: cadenas de efectos, entrada y salida. Sin Vue.
 import { getCtx, master, impulse } from './engine.js';
+import { sesionDeAudio } from './ios.js';
 
 let micStream = null, micSrc = null, micIn = null, voiceOut = null, voiceAn = null;
 const fxNodes = {};
@@ -66,7 +67,7 @@ export function setMicGainLive(v) { if (micIn) micIn.gain.value = v; }
 export function setVoiceOutGain(v) { if (voiceOut) voiceOut.gain.value = v; }
 
 export function stopMic() {
-  micStream.getTracks().forEach(t => t.stop()); micSrc.disconnect(); micStream = null;
+  micStream.getTracks().forEach(t => t.stop()); micSrc.disconnect(); micStream = null; sesionDeAudio('playback');
 }
 // Pide el micrófono. Si el dispositivo elegido falla (no es permiso), reintenta con el predeterminado.
 // Devuelve el deviceId que quedó en uso ('' = predeterminado).
@@ -79,7 +80,10 @@ async function openMic(dev) {
 export async function startMic(dev, cfg) {
   const ctx = getCtx();
   if (micStream) stopMic();
-  const { stream, dev: used } = await openMic(dev);
+  sesionDeAudio('play-and-record');
+  let abierto;
+  try { abierto = await openMic(dev); } catch (e) { sesionDeAudio('playback'); throw e; }
+  const { stream, dev: used } = abierto;
   micStream = stream;
   if (!micIn) buildVoice(cfg);
   micSrc = ctx.createMediaStreamSource(micStream); micSrc.connect(micIn);
